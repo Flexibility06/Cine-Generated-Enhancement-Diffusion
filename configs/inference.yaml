@@ -1,0 +1,7 @@
+# DDIM with a fixed initial noise seed.
+sampling:
+  steps: 100
+  eta: 0.0
+  clip_x0: true
+  seed: 1234
+  batch_size: 1

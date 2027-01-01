@@ -1,0 +1,31 @@
+# The iteration limit is a configurable ceiling, not a stopping recommendation.
+training:
+  batch_size: 12
+  n_iters: 5000000
+  snapshot_freq: 5000
+  seed: 1234
+  amp: false
+optim:
+  lr: 0.00002
+  betas: [0.9, 0.999]
+  eps: 0.00000001
+  weight_decay: 0.0
+  grad_clip: 1.0
+scheduler:
+  warm_up_steps: 5000
+  cycle_length: 1000000
+  f_start: 0.000001
+  f_max: 1.0
+  f_min: 0.01
+loss:
+  weight_simple: 100.0
+  weight_l1: 100.0
+  weight_mutual_information: 10.0
+  weight_perceptual: 20.0
+  perceptual_feature_layers: [5]
+  perceptual_style_layers: [1, 2]
+  use_min_snr_weighting: true
+  min_snr_gamma: 5.0
+  is_losses_prenorm: true
+  normalization_warmup: 50
+  normalization_momentum: 0.98
