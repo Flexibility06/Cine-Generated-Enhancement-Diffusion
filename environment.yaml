@@ -1,0 +1,13 @@
+name: cge-diffusion
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch==2.4.0
+      - torchvision==0.19.0
+      - numpy==1.24.1
+      - einops==0.8.1
+      - PyYAML==6.0
+      - packaging==23.1

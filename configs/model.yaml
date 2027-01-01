@@ -1,0 +1,33 @@
+# Shared five-level network and forward process.
+data:
+  image_size: 128
+model:
+  name: CGEBackbone
+  type: simple
+  in_channels: 2
+  out_ch: 1
+  ch: 64
+  ch_mult: [1, 2, 2, 4, 4]
+  num_res_blocks: 2
+  dropout: 0.1
+  num_contrast_classes: 5
+  resamp_with_conv: true
+  attn_resolutions: [16, 8]
+  condition_structure: {"8": 384, "16": 384, "32": 192, "64": 192, "128": 96}
+cine_encoder:
+  ch: 32
+  in_channels: 1
+  num_res_blocks: 2
+  ch_mult: [1, 2, 2, 4, 4]
+  attn_resolutions: [16, 8]
+  dropout: 0.1
+  resamp_with_conv: true
+  resolution: 128
+  num_frames: 20
+  features_out_resolution: [8, 16, 32, 64, 128]
+diffusion:
+  parameterization: eps
+  beta_schedule: linear
+  beta_start: 0.0001
+  beta_end: 0.02
+  num_diffusion_timesteps: 1000
